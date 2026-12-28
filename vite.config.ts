@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
+// Site www.muratetgecedonercisi.com kök adresinden yayınlanıyor (public/CNAME)
 export default defineConfig({
-  base: "/murat-et-gece-donercisi",
+  base: '/',
   plugins: [react()],
 })

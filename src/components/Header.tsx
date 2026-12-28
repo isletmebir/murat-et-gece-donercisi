@@ -1,73 +1,25 @@
+import { FaPhoneAlt } from 'react-icons/fa'
+import { Link } from 'react-router'
+import { site } from '../data/site'
+import Wordmark from './Wordmark'
 
-import { useState, useEffect, useRef } from 'react';
-import './../App.css';
-import { useNavigate } from 'react-router';
-
-const Header = ({onLayout} : {onLayout? : (height : number) => void}) => {
-
-  const [showHeader, setShowHeader] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  
-
-  const navigate = useNavigate()
-  const divRef = useRef<HTMLDivElement | null>(null);
-  
-  useEffect(() => {
-    if (divRef.current) {
-      if (onLayout)
-        onLayout(divRef.current?.offsetHeight);
-    }
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY) {
-        // aşağı kayıyor
-        setShowHeader(false);
-      } else {
-        // yukarı kayıyor
-        setShowHeader(true);
-      }
-      console.log(showHeader);      
-      setLastScrollY(currentScrollY);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
-
-  // className={`header ${showHeader ? 'show' : 'hide'}`}
+export default function Header() {
   return (
-    <div 
-    ref={divRef}  
-    className={`header show`}
-        style={{
-            backgroundImage : "url('/murat-et-gece-donercisi/header_background_image.jpg')", // url('https://www.corumbeltur.com.tr/wp-content/uploads/2024/09/breadcrumb-sonn-scaled.jpg')
-                backgroundSize:  "cover",
-                maxWidth: "100vw",
-                backgroundPosition: "center",
-         }}  
-    >
-        <div className="overlay" />
-        <div 
-                style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                }}
-                onClick={() => {
-                  navigate("/")
-                 }}
-            >
-          
-          <h1 className='header-primary-text'>
-        GECE
-        </h1>
-        <h1 className='header-secondary-text'>
-        Dönercisi
-        </h1 >
-        </div>
-    </div>
-  );
-};
-export default Header;
+    <header className="header">
+      <div className="container header-inner">
+        <Link to="/" aria-label="Murat Et Gece Dönercisi ana sayfa">
+          <Wordmark />
+        </Link>
+        <nav className="nav" aria-label="Ana menü">
+          <Link to="/fiyat-listesi">Menü</Link>
+          <Link className="nav-wide" to="/" state={{ section: 'hakkimizda' }}>Hakkımızda</Link>
+          <Link className="nav-wide" to="/" state={{ section: 'yorumlar' }}>Yorumlar</Link>
+          <Link to="/" state={{ section: 'iletisim' }}>İletişim</Link>
+          <a className="button button-yellow nav-call" href={site.phoneHref} aria-label={`Ara: ${site.phone}`}>
+            <FaPhoneAlt aria-hidden /> <span>Hemen Ara</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+  )
+}
