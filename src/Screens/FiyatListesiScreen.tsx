@@ -14,10 +14,8 @@ export default function FiyatListesiScreen() {
   return (
     <div className="menu-page">
       <div className="container menu-container">
-        <div className="menu-head">
-          <h1>Menü</h1>
-          <a href={site.orderUrl} className="button button-red">Yemeksepeti'nden sipariş ver</a>
-        </div>
+        {/* Dükkândaki QR kod bu sayfayı açar; Yemeksepeti fiyatları farklı olduğu için buraya sipariş bağlantısı koyma. */}
+        <h1>Menü</h1>
 
         {failed && (
           <p className="menu-status" role="alert">
