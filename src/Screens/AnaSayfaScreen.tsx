@@ -26,7 +26,7 @@ export default function AnaSayfaScreen() {
       <section className="section" id="hakkimizda">
         <div className="container">
           <div className="about">
-            <img src="/ana2.jpg" alt="Ustamız ocak başında döner keserken" width={1100} height={1100} loading="lazy" />
+            <img src="/doner_ocak.jpg" alt="Ocakta pişen yaprak dönerin bıçakla kesilişi" width={1050} height={1300} loading="lazy" />
             <div>
               <h2>Gece döneri başka olur</h2>
               <p>Murat Et Gece Dönercisi, Çorum'un kalbinde, gece geç saatlere kadar açık olan nadir dönercilerden biridir.</p>
